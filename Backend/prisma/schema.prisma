@@ -1,0 +1,101 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           Int       @id @default(autoincrement())
+  name         String
+  email        String    @unique
+  password     String
+  createdAt    DateTime  @default(now())
+  enterpriseId Int?
+  active       Boolean   @default(true)
+  isAdmin      Boolean   @default(false)
+  
+  projectsOwned Project[]      @relation("OwnerProjects") // projetos que o user é dono
+  managedTasks Task[]          @relation("managerTask")
+  helpingTasks Task[]          @relation("HelperUsers")
+  projects      Project[]      @relation("ProjectUsers")  // projetos que o user participa
+  enterprise    enterprise?    @relation(fields: [enterpriseId], references: [id])
+}
+
+model Project {
+  id          Int      @id @default(autoincrement())
+  name        String
+  description String
+  location    String
+  createdAt   DateTime @default(now())
+  startDate   DateTime
+  endDate     DateTime
+  ownerId     Int
+  clientId    Int
+  enterpriseId Int
+  status      String @default("InProgress")
+
+  owner       User     @relation("OwnerProjects", fields: [ownerId], references: [id])
+  client      clients  @relation(fields: [clientId], references: [id])
+  users       User[]   @relation("ProjectUsers")  // vários utilizadores associados
+  enterprise  enterprise  @relation(fields: [enterpriseId], references: [id])
+  files       File[]
+  tasks         Task[]
+}
+
+model File {
+  id         Int      @id @default(autoincrement())
+  filename   String
+  filepath   String
+  version    Int      @default(1)
+  uploadedAt DateTime @default(now())
+  projectId  Int
+  project    Project  @relation(fields: [projectId], references: [id])
+}
+
+model enterprise {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String   @unique
+  createdAt DateTime @default(now())
+
+  users     User[]
+  projects  Project[]
+  clients   clients[]
+}
+
+model clients {
+  id    Int   @id @default(autoincrement())
+  name  String 
+  email String @unique
+  AssociaDate DateTime @default(now())
+  phoneNumber Int 
+  description String 
+  address String
+  enterpriseId Int      // FK para empresa
+  enterprise   enterprise @relation(fields: [enterpriseId], references: [id])
+
+  projects Project[]
+}
+
+
+model Task {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String
+  badge       String 
+  state       String
+  endDate     DateTime
+  createdAt   DateTime @default(now())
+  
+  managerId   Int
+  manager     User     @relation("managerTask", fields: [managerId], references: [id])
+  
+  projectId   Int
+  project     Project  @relation(fields: [projectId], references: [id])
+  
+  helpers     User[]   @relation("HelperUsers")
+}
