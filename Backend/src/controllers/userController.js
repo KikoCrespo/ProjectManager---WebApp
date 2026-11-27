@@ -159,3 +159,60 @@ export const listUsers = async (req, res) => {
         res.status(500).json({ error: "Erro ao listar utilizadores" });
     }
 };
+
+export const listDetailsUser = async (req, res) => {
+    const userId = parseInt(req.params.id);
+    console.log("ID do utilizador recebido:", userId);
+    try {
+        const user = await prisma.user.findUnique({
+            where: { id: userId },
+            select: {
+                id: true,
+                name: true,
+                email: true,
+                createdAt: true,
+                active: true,
+                isAdmin: true,
+                enterprise: true,
+                projects: {
+                    select: {
+                        id: true,
+                        name: true,
+                        description: true,
+                        status: true,
+                        startDate: true,
+                        endDate: true,
+                    },
+                },
+                projectsOwned: {
+                    select: {
+                        id: true,
+                        name: true,
+                        description: true,
+                        status: true,
+                        startDate: true,
+                        endDate: true,
+                    },
+                },
+            },
+        });
+
+        if (!user) {
+            return res.status(404).json({ message: "Utilizador não encontrado" });
+        }
+
+        const allProjects = new Map(
+            [...user.projects, ...user.projectsOwned].map((project) => [project.id, project])
+        );
+
+        res.status(200).json({
+            ...user,
+            projects: [...allProjects.values()],
+        });
+    } catch (error) {
+        res.status(500).json({
+            message: "Erro ao obter detalhes do utilizador",    
+        error: error.message
+        });
+    }
+};  

@@ -7,12 +7,22 @@ import addProjectsView from '@/views/addProjectsView.vue'
 import MyProjectsView from '@/views/MyProjectsView.vue'
 import allProjectsView from '@/views/allProjectsView.vue'
 import ProjectDetailsView from '@/views/ProjectDetailsView.vue'
+import UserDetailsView from '@/views/UserDetailsView.vue'
+import aiInterfaceView from '@/views/aiInterfaceView.vue'
+import HomeDashboard from '@/components/HomeDashboard.vue'
+
 
 const routes = [
   { path: '/login', name: 'Login', component: LoginPage },
   {
-    path: '/', name: 'HomePage', component: HomePage, 
+    path: '/', name: 'slash', component: HomePage,
+    redirect: '/home', 
     children: [
+      {
+        path: '/home',
+        name: 'HomeDahboard',
+        component: HomeDashboard,
+      },
       {
         path: '/board',
         name: 'board',
@@ -37,6 +47,18 @@ const routes = [
         name: 'ProjectDetails',
         component: ProjectDetailsView,
         props: true,
+      }
+      ,
+      {
+        path: '/details/:id',
+        name: 'UserDetails',
+        component: UserDetailsView,
+        props: true,
+      },
+      {
+        path: '/ai',
+        name: 'AIInterface',
+        component: aiInterfaceView,
       }
     ],
   },

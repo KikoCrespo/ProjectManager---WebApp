@@ -96,6 +96,7 @@ import AddMemberModal from '@/components/AddMemberModal.vue'
 
 const showAddMembersModal = ref(false);
 const clients = ref([]);
+const members = ref([]);
 const membersIds = ref([])
 const membersNames = ref([])
 
@@ -131,6 +132,7 @@ onMounted(() => {
 const handleAddMembers = (payload) => {
     membersIds.value = payload.ids
     membersNames.value = payload.names
+    project.value.membersIds = payload.ids
 }
 
 
@@ -139,7 +141,8 @@ const project = ref({
     description: "",
     startDate: "",
     endDate: "",
-    location: ""
+    location: "",
+    membersIds: []
 });
 
 
@@ -154,7 +157,8 @@ function addProject() {
                 description: "",
                 startDate: "",
                 endDate: "",
-                location: ""
+                location: "",
+                membersIds: []
             };
         })
         .catch((error) => {

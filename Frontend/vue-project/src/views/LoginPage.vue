@@ -58,11 +58,13 @@ function handleLogin() {
     }).then((response) => {
         sessionStorage.setItem("access", response.data.access);
 
-        router.push({ name: "HomePage" });
+        router.push({ name: "HomeDahboard" });
 
     }).catch((error) => {
         console.error("Erro no login:", error);
-        alert(`Erro no login: ${error.response.data.message}`);
+        const message = error.response?.data?.message
+            ?? "Não foi possível conectar à API. Verifique se o backend está em execução.";
+        alert(`Erro no login: ${message}`);
     });
 
 

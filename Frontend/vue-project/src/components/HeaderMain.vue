@@ -13,8 +13,8 @@
                 <CalendarPreview :event="nextEvent" @add-event="openEventModal" />
             </li>
             <li class="p-2 rounded-md hover:bg-gray-700 hover:opacity-90 transition">
-                <a href="/" class=""> 
-                    <BellIcon class="w-6 h-6 text-white hover:text-[#3695c8] transition" /> 
+                <a href="/" class="">
+                    <BellIcon class="w-6 h-6 text-white hover:text-[#3695c8] transition" />
                 </a>
             </li>
             <li class="p-2 rounded-md hover:bg-gray-700 hover:opacity-90 transition">
@@ -26,7 +26,9 @@
                 <a href="/login" class="hover:underline">Login</a>
             </li>
             <li class="flex items-center gap-3 ">
-                <a href="/" class="text-white hover:underline">{{ userName }}</a>
+                <RouterLink :to="`/details/${userId}`" class="text-white hover:underline">
+                    {{ userName }}
+                </RouterLink>
                 <img src="../assets/teste.jpg" alt="avatar" class="rounded-full w-10 h-10 object-cover" />
             </li>
         </ul>
@@ -48,6 +50,13 @@ const props = defineProps({
     userName: {
         type: String,
         required: true
+    },
+    userId: {
+        type: [String, Number],
+        required: true
     }
 })
+
+
+
 </script>

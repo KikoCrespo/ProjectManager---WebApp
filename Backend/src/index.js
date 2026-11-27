@@ -9,7 +9,7 @@ import { userRouter } from "./routes/user.js";
 import { authRouter } from "./routes/auth.js";
 import { clientRouter } from "./routes/clients.js";
 import { projectsRouter } from "./routes/projects.js";
-
+import aiRoutes from "./routes/ai.js";
 
 dotenv.config();
 const app = express();
@@ -21,13 +21,11 @@ app.use(cors({
 app.use(express.json());
 app.use(cookieParser());
 
-
-
 app.use("/api/users", userRouter);
 app.use("/api/auth", authRouter);
 app.use("/api/clients", clientRouter);
 app.use("/api/projects", projectsRouter);
-
+app.use("/api/ai", aiRoutes);
 
 
 app.get("/", (req, res) => {

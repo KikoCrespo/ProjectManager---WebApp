@@ -92,3 +92,11 @@ PostgreSQL (Base de dados)
 # Projetos
 
 criar tarefas e designar utilizadores[]
+
+
+# Tasks 
+
+Quando o utilizador cria uma task SO PODE associar um membro se selecionar um projeto e o membro da task tem que estar associado nesse projeto [X]
+
+O utilizador pode criar as proprias tasks, as que quiser e PODEM OU NÃO estarem associadas a um projeto [X]
+

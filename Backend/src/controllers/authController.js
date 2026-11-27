@@ -3,8 +3,6 @@ import pkg from "../generated/prisma/index.js"; // importa o client Prisma gerad
 const { PrismaClient } = pkg; // importa a classe PrismaClient
 const prisma = new PrismaClient();
 import dotenv from "dotenv";
-
-
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 
@@ -42,7 +40,7 @@ export const login = async (req, res) => {
 
 // ROTA DE REFRESH
 export const refreshToken = async (req, res) => {
-    const token = req.cookies.refreshToken; // pega o cookie HttpOnly
+    const token = req.cookies.refreshToken; 
     if (!token) return res.status(401).json({ message: "Refresh token ausente" });
 
     try {
@@ -62,6 +60,6 @@ export const TokenValidation = async (req, res) => {
         email: req.user.email,
         name: req.user.name,
         isAdmin: req.user.isAdmin,
-        name: req.user.name,
+        enterpriseId: req.user.enterpriseId,
     });
 };

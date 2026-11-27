@@ -1,6 +1,5 @@
 <template>
     <div class="flex flex-col gap-6 p-2 overflow-y-auto">
-
         <!-- Título Principal -->
         <header class="border-b border-white/10 pb-4 justify-between flex items-center">
             <div class="flex flex-col gap-3">
@@ -13,7 +12,7 @@
             </div>
         </header>
 
-        <main class="flex flex-col gap-10">
+        <main class="flex flex-col gap-10 overflow-auto ">
             <section class="flex flex-col gap-6 ">
                 <div class="flex justify-between items-center">
                     <h2 class="text-2xl font-semibold text-white mb-6">General Information</h2>
@@ -79,7 +78,8 @@
                 <div class="flex gap-3 items-center">
                     <h2 class="text-2xl font-semibold text-white mb-6">Team Members</h2>
 
-                    <button class="text-white hover:text-gray-300 cursor-pointer">
+                    <button @click="showMembersModal = true" class="text-white hover:text-gray-300 cursor-pointer"
+                        title="Adicionar membros">
                         <plus-circle-icon class="w-6 h-6 inline-block" />
                     </button>
                 </div>
@@ -159,7 +159,7 @@
                         <div class="flex justify-end gap-3 mt-4">
                             <button @click="showModal = false"
                                 class="bg-gray-600 hover:bg-gray-500 text-white py-2 px-4 rounded-md">Cancel</button>
-                            <button @click="uploadFiles"
+                            <button @click="uploadFile"
                                 class="bg-[#075985] hover:bg-[#0a6cae] text-white py-2 px-4 rounded-md">Upload</button>
                         </div>
                     </div>
@@ -169,6 +169,9 @@
         </main>
 
     </div>
+
+    <AddMemberModal v-if="showMembersModal" :user-name="project.owner?.name || ''"
+        @close="showMembersModal = false" @add-members="addMembersToProject" />
 </template>
 
 
@@ -177,6 +180,7 @@
 import { ref, onMounted, computed } from "vue";
 import api from "../Interceptor/AxiosInterceptor.js";
 import { useRoute } from "vue-router";
+import AddMemberModal from "../components/AddMemberModal.vue";
 import { Crown, User } from "lucide-vue-next";
 import { PencilIcon, PencilSquareIcon, ArrowDownTrayIcon, PlusCircleIcon, TrashIcon } from '@heroicons/vue/24/outline'
 const route = useRoute();
@@ -185,11 +189,15 @@ const onEdit = ref(false)
 
 
 const project = ref({});
+const showMembersModal = ref(false);
 
 // Computed que garante que o owner aparece na lista de membros
 const allMembers = computed(() => {
     if (!project.value) return [];
-    const members = project.value.teamMembers || [];
+    const members = project.value.users || [];
+    console.log(members);
+    const newMembers = ref([]);
+
 
     if (project.value.owner) {
         // Cria uma cópia do owner com role definida
@@ -204,6 +212,19 @@ const allMembers = computed(() => {
     }
     return members;
 });
+
+const addMembersToProject = async ({ ids }) => {
+    if (!ids?.length || !project.value.id) return;
+
+    try {
+        const response = await api.patch(`/projects/${project.value.id}/members`, {
+            memberIds: ids,
+        });
+        project.value.users = response.data.users;
+    } catch (error) {
+        console.error("Erro ao adicionar membros ao projeto:", error);
+    }
+};
 
 
 onMounted(() => {

@@ -5,23 +5,16 @@
 
             <form @submit.prevent="submitForm" class="flex flex-col gap-5">
                 <h2 class="text-2xl font-semibold ">Task Information </h2>
+
                 <div class="mb-4">
                     <label for="projectName" class="block mb-2">Project</label>
-                    <button type="button" @click="isOpenProjects = !isOpenProjects"
-                        class="w-full flex justify-between items-center px-3 py-2 border border-gray-600 bg-[#2a2a2a] rounded focus:outline-none focus:ring-2 focus:ring-[#2d78a0]">
-                        <span>{{ selectedProjectNames.length ? selectedProjectNames.join(', ') : 'Select project' }}</span>
-                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" stroke-width="2"
-                            viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-                        </svg>
-                    </button>
-                    <div v-if="isOpenProjects"
-                        class="absolute z-10 mt-1 w-full bg-[#2a2a2a] border border-gray-600 rounded shadow-lg max-h-48 overflow-y-auto">
-                        <div v-for="project in projects" :key="project.id" @click="toggleSelectionProjects(project)"
-                            class="flex items-center px-3 py-2 hover:bg-[#2d78a0] hover:text-white cursor-pointer">
-                            <span class="mr-4">{{  project.name }}</span>
-                        </div>
-                    </div>
+                    <select id="projectName" v-model="selectedProjectId"
+                        class="w-full px-3 py-2 border border-gray-600 bg-[#2a2a2a] rounded focus:outline-none focus:ring-2 focus:ring-[#2d78a0]">
+                        <option disabled value="">Select project</option>
+                        <option v-for="project in projects" :key="project.id" :value="project.id">
+                            {{ project.name }}
+                        </option>
+                    </select>
                 </div>
 
                 <div class="mb-4">
@@ -30,9 +23,9 @@
                         class="w-full px-3 py-2 border border-gray-600 bg-[#2a2a2a] rounded focus:outline-none focus:ring-2 focus:ring-[#2d78a0]"></textarea>
                 </div>
 
-                <div>
+                <!-- <div v-if= "selectedProjectId">
                     <label for="members" class="block mb-2">Members:</label>
-        
+
                     <button type="button" @click="isOpen = !isOpen"
                         class="w-full flex justify-between items-center px-3 py-2 border border-gray-600 bg-[#2a2a2a] rounded focus:outline-none focus:ring-2 focus:ring-[#2d78a0]">
                         <span>{{ selectedNames.length ? selectedNames.join(', ') : 'Select members' }}</span>
@@ -48,10 +41,31 @@
                             class="flex items-center px-3 py-2 hover:bg-[#2d78a0] hover:text-white cursor-pointer">
                             <input type="checkbox" :checked="selected.includes(user.id)"
                                 class="m-2 p-2  accent-[#2d78a0]" />
-                            <span class="mr-4">{{  user.name }}</span>
+                            <span class="mr-4">{{ user.name }}</span>
                         </div>
                     </div>
+                </div> -->
 
+        <div v-if="selectedProjectId">
+            <p class="block mb-2">Members:</p>
+
+            <p v-if="!users.length" class="text-sm text-gray-400">No members in this project.</p>
+
+            <div v-else class="max-h-40 overflow-y-auto rounded border border-gray-600 bg-[#2a2a2a]">
+                <label v-for="user in users" :key="user.id"
+                    class="flex cursor-pointer items-center gap-3 px-3 py-2 hover:bg-[#2d78a0] hover:text-white">
+                    <input type="checkbox" :value="user.id" v-model="selected" class="accent-[#2d78a0]" />
+                    <span>{{ user.name }}</span>
+                </label>
+    </div>
+    
+    </div>
+
+
+                <div class="mb-4">
+                    <label for="expectedDate" class="block mb-2">Expected date:</label>
+                    <input id="expectedDate" type="date" v-model="expectedDate" :min="today"
+                        class="w-full px-3 py-2 border border-gray-600 bg-[#2a2a2a] rounded [color-scheme:dark] focus:outline-none focus:ring-2 focus:ring-[#2d78a0]" />
                 </div>
 
                 <div class="flex justify-between mt-10">
@@ -74,50 +88,30 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, watch, onMounted } from 'vue'
+import api from '../Interceptor/AxiosInterceptor.js'
+
+const emit = defineEmits(['close', 'create'])
 
 const projects = ref([])
-const users = ref([])
 const description = ref('')
-
-
-const emit = defineEmits(['close'])
-
-// Podes adicionar lógica para buscar/utilizar utilizadores se necessário
-users.value = [
-    { id: 1, name: 'Alice' },
-    { id: 2, name: 'Bob' },
-    { id: 3, name: 'Charlie' },
-]
-
-projects.value = [
-    { id: 1, name: 'Projeto1' },
-    { id: 2, name: 'Projeto2' },
-    { id: 3, name: 'Projeto3' },
-]
-
-const submitForm = () => {
-    console.log('Projeto criado:', projects.name, description.value)
-    // Aqui poderias emitir outro evento tipo $emit('create', { projectName, description })
-    // se quiseres tratar os dados no componente pai.
-    projects.name = ''
-    description.value = ''
-    // Fecha o modal depois de guardar
-    emit('close')
-}
-
-
-
-
+const expectedDate = ref('')
+const selectedProjectId = ref(null)
 const selected = ref([])
-const selectedProjects = ref([])
 const isOpen = ref(false)
-const isOpenProjects = ref(false)
 
-function closeDropdowns() {
-    isOpen.value = false
-    isOpenProjects.value = false
-}
+const today = new Date().toISOString().split('T')[0]
+
+onMounted(async () => {
+    try {
+        const { data } = await api.get('/projects/list/all')
+        projects.value = data
+    } catch (error) {
+        console.error('Error fetching projects:', error)
+    }
+})
+
+const users = computed(() => projects.value.find((p) => p.id === selectedProjectId.value)?.users ?? [])
 
 
 function toggleSelectionUsers(user) {
@@ -128,24 +122,31 @@ function toggleSelectionUsers(user) {
     }
 }
 
-function toggleSelectionProjects(project) {
-    if (selectedProjects.value.includes(project.id)) {
-        selectedProjects.value = selectedProjects.value.filter((id) => id !== project.id)
-    } else {
-        selectedProjects.value.push(project.id)
-    }
+const selectedNames = computed(() =>
+    users.value.filter((u) => selected.value.includes(u.id)).map((u) => u.name),
+)
+
+function resetForm() {
+    selectedProjectId.value = null
+    description.value = ''
+    expectedDate.value = ''
+    selected.value = []
+    users.value = []
+    isOpen.value = false
 }
 
-const selectedNames = computed(() =>
-    users.value
-        ? users.value.filter((u) => selected.value.includes(u.id)).map((u) => u.name)
-        : []
-)
+function closeModal() {
+    resetForm()
+    emit('close')
+}
 
-const selectedProjectNames = computed(() =>
-    projects.value
-        ? projects.value.filter((p) => selectedProjects.value.includes(p.id)).map((p) => p.name)
-        : []
-)
-
+function submitForm() {
+    emit('create', {
+        projectId: selectedProjectId.value,
+        description: description.value,
+        members: selected.value,
+        expectedDate: expectedDate.value,
+    })
+    closeModal()
+}
 </script>

@@ -1,7 +1,7 @@
 <template>
-    <div class="p-2">
+    <div class="flex h-full min-h-0 w-full flex-col overflow-hidden p-4">
         <!-- Top controls -->
-        <div class="flex items-center justify-between mb-4">
+        <div class="mb-4 ml-0 flex flex-none items-center justify-between">
             <h2 class="text-3xl font-semibold text-white ">Board</h2>
 
             <div class="flex gap-2">
@@ -15,9 +15,9 @@
         </div>
 
         <!-- Board -->
-        <div class="flex gap-4 pt-10 overflow-x-auto ">
+        <div class="flex min-h-0 flex-1 gap-4 overflow-x-auto overflow-y-hidden pt-10 pb-2">
             <div v-for="(col, colIndex) in columns" :key="col.id"
-                class="min-w-[280px] max-w-[320px] bg-white/5 rounded p-3 flex flex-col"
+            class="flex min-h-0 min-w-[280px] max-w-[320px] flex-1 flex-col rounded bg-white/5 p-3"
                 @dragover.prevent="onDragOver($event, colIndex)" @drop.prevent="onDrop($event, colIndex)">
                 <!-- Column header -->
                 <div class="flex items-center justify-between mb-3">
@@ -40,7 +40,7 @@
 
                 <!-- Cards list -->
                 <div
-                    class="flex flex-col gap-4 pt-3 overflow-y-auto max-h-[60vh] pr-1 scrollbar-thin scrollbar-thumb-white/20 scrollbar-track-transparent">
+                    class="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto pt-3 pr-1 scrollbar-thin scrollbar-thumb-white/20 scrollbar-track-transparent">
                     <div v-for="(card, cardIndex) in col.cards" :key="card.id"
                         class="bg-[#2d78a0] text-white p-2 rounded shadow cursor-move" draggable="true"
                         @dragstart="onDragStart($event, colIndex, cardIndex)" @dragend="onDragEnd">

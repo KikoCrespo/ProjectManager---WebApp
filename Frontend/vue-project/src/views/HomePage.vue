@@ -3,15 +3,18 @@ import { useAuthGuard } from "../Composables/AuthConfirm.js";
 import { useUser } from "../Composables/dataUser.js";
 import Sidebar from "../components/SideBar2.vue";
 import Header from "../components/HeaderMain.vue";
+import Dashboard from '../components/HomeDashboard.vue'
+
 
 const { checking } = useAuthGuard();
 const { user } = useUser();
 
 
+
 </script>
 
 <template>
-    <div v-if="checking" class="bg-[#808a84] h-screen flex flex-col items-center justify-center gap-3 p-4">
+    <div v-if="checking" class="bg-[#000000] h-screen flex flex-col items-center justify-center gap-3 p-4">
         <svg class="animate-spin h-15 w-15  text-[#075985] mb-5" xmlns="http://www.w3.org/2000/svg" fill="none"
             viewBox="0 0 24 24">
             <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
@@ -19,16 +22,16 @@ const { user } = useUser();
         </svg>
         <span class="text-xl text-white">A verificar sessão...</span>
     </div>
-    <div v-else>
-        <div class="flex h-screen bg-[#808a84]">
+    <div v-else class="h-screen overflow-hidden">
+        <div class="flex h-full min-w-0 overflow-hidden bg-[#808a84]">
 
             <Sidebar v-if="user" :userName="user.name" />
 
-            <div class="flex flex-col w-screen  ">
+            <div class="flex min-w-0 flex-1 flex-col">
 
-                <Header v-if="user" :userName="user.name" />
+                <Header v-if="user" :userName="user.name" :userId="user.id" />
 
-                <main class="flex-1 bg-[#91989b] p-6 overflow-y-auto h-[calc(100vh-64px)]">
+                <main class="min-h-0 flex-1 overflow-hidden bg-[#000000] pl-10 pb-3 pt-3 ">
                     <router-view  />
                 </main>
             </div>

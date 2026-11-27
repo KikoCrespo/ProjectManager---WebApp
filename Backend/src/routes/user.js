@@ -1,7 +1,7 @@
 import express from "express";
 
 // controllers 
-import { getUsers, createUser, removeUser, editUser } from "../controllers/userController.js";
+import { getUsers, createUser, removeUser, editUser, listDetailsUser } from "../controllers/userController.js";
 import { authenticate } from "../middleware/auth.js";
 
 
@@ -13,3 +13,4 @@ userRouter.patch("/:id/deactivate", authenticate, removeUser);
 userRouter.patch("/:id/activate", authenticate, removeUser);
 userRouter.patch("/:id/edit", authenticate, editUser);
 /* userRouter.get("/list", getUsers); */
+userRouter.get("/details/:id", authenticate, listDetailsUser);

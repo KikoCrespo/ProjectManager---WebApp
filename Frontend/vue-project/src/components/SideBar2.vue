@@ -51,8 +51,7 @@
 
                     <RouterLink to="/board" class="text-lg flex gap-2 items-center ">
                         <clipboard-document-list-icon class="w-6 h-6 " />
-
-                        Board
+                        Board [Tasks]
                     </RouterLink>
                 </li>
             </ul>
