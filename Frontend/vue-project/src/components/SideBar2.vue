@@ -2,14 +2,17 @@
     <div class="flex flex-col w-[14vw] justify-between h-full p-4 text-left bg-[#1e1e1e] text-white">
         <!-- Topo -->
         <div class="flex flex-col gap-12">
-            <RouterLink to="/" class="text-3xl text-center font-bold mb-4">
-                PM
+            <RouterLink to="/" class="mb-4 flex w-full flex-col items-center justify-center gap-2 text-center">
+                <img src="../assets/logo.png" alt="Project Manager" class="h-10 w-10 shrink-0 object-contain" />
+                <span class="text-sm font-bold leading-tight text-white sm:text-base">Project Manager</span>
             </RouterLink>
 
             <ul class="flex flex-col gap-2">
                 <li class="p-2 flex gap-5 rounded-md hover:bg-gray-700 hover:opacity-90 transition">
                     <presentation-chart-bar-icon class="w-6 h-6 " />
-                    <a href="/" class="text-lg block">Dashboard</a>
+                    <router-link to="/" class="text-lg block">
+                        <span>Dashboard</span>
+                    </router-link> 
                 </li>
                 <li class="p-2 flex flex-col gap-1 rounded-md hover:bg-gray-700 hover:opacity-90 transition">
                     <button @click="toggleProjects"

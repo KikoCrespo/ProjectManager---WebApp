@@ -113,6 +113,14 @@ const detailsProject = async (req, res) => {
                 users: {
                     select: { id: true, name: true, email: true, active: true },
                 },
+                files: true,
+                tasks: {
+                    include: {
+                        manager: { select: { id: true, name: true } },
+                        helpers: { select: { id: true, name: true } },
+                    },
+                    orderBy: [{ endDate: 'asc' }, { createdAt: 'desc' }],
+                },
             },
         });
 

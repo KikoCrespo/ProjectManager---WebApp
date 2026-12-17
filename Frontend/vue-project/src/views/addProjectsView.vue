@@ -1,12 +1,12 @@
 <template>
-    <div class=" p-2  h-full max-h-screen w-full max-w-[87vw] rounded-xl flex flex-col gap-3 ">
+    <div class="mx-auto flex min-h-full w-full max-w-[87vw] flex-col gap-3 rounded-xl p-2">
         <header class=" text-white border-b-3 border-[#2d78a0]/50 ">
             <h1 class="text-3xl font-semibold text-White">New Project</h1>
-            <p class="text-white/70 pt-5 pb-3 pl-2">Create a new project to associate task on Kaban Board </p>
+            <p class="text-white/70 pt-5 pb-3 pl-2">Create a new Project </p>
         </header>
-        <main class="flex overflow-auto mt-4">
+        <div class="mt-4">
             <form @submit.prevent="addProject"
-                class=" text-white flex flex-col gap-20 h-full max-h-[90vh] w-full max-w-[87vw]  p-8 md:p-10 ">
+            class="flex w-full flex-col gap-10 bg-[#1e1e1e] rounded-xl p-8 text-white md:p-10">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 ">
                     <div class="w-[30vw]">
                         <label for="projectName" class="block text-md font-bold">Project Name</label>
@@ -82,7 +82,7 @@
                     </button>
                 </div>
             </form>
-        </main>
+        </div>
     </div>
     <AddMemberModal v-show="showAddMembersModal" @close="showAddMembersModal = false" @add-members="handleAddMembers" />
 </template>

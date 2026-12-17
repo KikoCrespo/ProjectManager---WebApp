@@ -6,6 +6,12 @@
             <form @submit.prevent="submitForm" class="flex flex-col gap-5">
                 <h2 class="text-2xl font-semibold ">Task Information </h2>
 
+                <div>
+                    <label for="TaskName" class="block mb-2">Task Name</label>
+                    <input id="TaskName" type="text" v-model="taskName"
+                        class="w-full px-3 py-2 border border-gray-600 bg-[#2a2a2a] rounded focus:outline-none focus:ring-2 focus:ring-[#2d78a0]" />    
+                </div>
+
                 <div class="mb-4">
                     <label for="projectName" class="block mb-2">Project</label>
                     <select id="projectName" v-model="selectedProjectId"
@@ -18,53 +24,36 @@
                 </div>
 
                 <div class="mb-4">
-                    <label for="description" class="block mb-2">Description:</label>
+                    <label for="description" class="block mb-2">Description</label>
                     <textarea id="description" v-model="description"
                         class="w-full px-3 py-2 border border-gray-600 bg-[#2a2a2a] rounded focus:outline-none focus:ring-2 focus:ring-[#2d78a0]"></textarea>
                 </div>
 
-                <!-- <div v-if= "selectedProjectId">
-                    <label for="members" class="block mb-2">Members:</label>
+                <div v-if="selectedProjectId">
+                    <p class="block mb-2">Members</p>
 
-                    <button type="button" @click="isOpen = !isOpen"
-                        class="w-full flex justify-between items-center px-3 py-2 border border-gray-600 bg-[#2a2a2a] rounded focus:outline-none focus:ring-2 focus:ring-[#2d78a0]">
-                        <span>{{ selectedNames.length ? selectedNames.join(', ') : 'Select members' }}</span>
-                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" stroke-width="2"
-                            viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-                        </svg>
-                    </button>
+                    <p v-if="!users.length" class="text-sm text-gray-400">No members in this project.</p>
 
-                    <div v-if="isOpen"
-                        class="absolute z-10 mt-1 w-full bg-[#2a2a2a] border border-gray-600 rounded shadow-lg max-h-48 overflow-y-auto">
-                        <div v-for="user in users" :key="user.id" @click="toggleSelectionUsers(user)"
-                            class="flex items-center px-3 py-2 hover:bg-[#2d78a0] hover:text-white cursor-pointer">
-                            <input type="checkbox" :checked="selected.includes(user.id)"
-                                class="m-2 p-2  accent-[#2d78a0]" />
-                            <span class="mr-4">{{ user.name }}</span>
-                        </div>
+                    <div v-else class="max-h-40 overflow-y-auto rounded border border-gray-600 bg-[#2a2a2a]">
+                        <label v-for="user in users" :key="user.id"
+                            class="flex cursor-pointer items-center gap-3 px-3 py-2 hover:bg-[#2d78a0] hover:text-white">
+                            <input type="checkbox" :value="user.id" v-model="selected" class="accent-[#2d78a0]" />
+                            <span>{{ user.name }}</span>
+                        </label>
                     </div>
-                </div> -->
 
-        <div v-if="selectedProjectId">
-            <p class="block mb-2">Members:</p>
-
-            <p v-if="!users.length" class="text-sm text-gray-400">No members in this project.</p>
-
-            <div v-else class="max-h-40 overflow-y-auto rounded border border-gray-600 bg-[#2a2a2a]">
-                <label v-for="user in users" :key="user.id"
-                    class="flex cursor-pointer items-center gap-3 px-3 py-2 hover:bg-[#2d78a0] hover:text-white">
-                    <input type="checkbox" :value="user.id" v-model="selected" class="accent-[#2d78a0]" />
-                    <span>{{ user.name }}</span>
-                </label>
-    </div>
-    
-    </div>
+                </div>
 
 
                 <div class="mb-4">
-                    <label for="expectedDate" class="block mb-2">Expected date:</label>
+                    <label for="expectedDate" class="block mb-2">Expected date</label>
                     <input id="expectedDate" type="date" v-model="expectedDate" :min="today"
+                        class="w-full px-3 py-2 border border-gray-600 bg-[#2a2a2a] rounded [color-scheme:dark] focus:outline-none focus:ring-2 focus:ring-[#2d78a0]" />
+                </div>
+
+                <div class="mb-4">
+                    <label for="badge" class="block mb-2">Badge</label>
+                    <input id="badge" type="text" v-model="badge" :min="today"
                         class="w-full px-3 py-2 border border-gray-600 bg-[#2a2a2a] rounded [color-scheme:dark] focus:outline-none focus:ring-2 focus:ring-[#2d78a0]" />
                 </div>
 
@@ -98,8 +87,9 @@ const description = ref('')
 const expectedDate = ref('')
 const selectedProjectId = ref(null)
 const selected = ref([])
+const badge = ref('')
 const isOpen = ref(false)
-
+const taskName = ref('')
 const today = new Date().toISOString().split('T')[0]
 
 onMounted(async () => {
@@ -114,24 +104,13 @@ onMounted(async () => {
 const users = computed(() => projects.value.find((p) => p.id === selectedProjectId.value)?.users ?? [])
 
 
-function toggleSelectionUsers(user) {
-    if (selected.value.includes(user.id)) {
-        selected.value = selected.value.filter((id) => id !== user.id)
-    } else {
-        selected.value.push(user.id)
-    }
-}
-
-const selectedNames = computed(() =>
-    users.value.filter((u) => selected.value.includes(u.id)).map((u) => u.name),
-)
-
 function resetForm() {
     selectedProjectId.value = null
     description.value = ''
     expectedDate.value = ''
     selected.value = []
-    users.value = []
+    taskName.value = ''
+    badge.value = ''
     isOpen.value = false
 }
 
@@ -146,6 +125,8 @@ function submitForm() {
         description: description.value,
         members: selected.value,
         expectedDate: expectedDate.value,
+        taskName: taskName.value,
+        badge: badge.value,
     })
     closeModal()
 }

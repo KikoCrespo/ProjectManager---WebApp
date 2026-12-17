@@ -166,6 +166,30 @@
                 </div>
             </section>
 
+            <section class="flex flex-col gap-6">
+                <h2 class="text-2xl font-semibold text-white">Associated Tasks</h2>
+
+                <div v-if="associatedTasks.length > 0" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <button v-for="task in associatedTasks" :key="task.id"
+                        @click="openTaskDetails(task.id)"
+                        class="rounded-xl border border-white/20 bg-white/10 p-4 text-left transition-colors hover:border-[#3695c8] hover:bg-white/15">
+                        <div class="flex items-start justify-between gap-3">
+                            <h3 class="text-lg font-semibold text-white hover:underline">{{ task.title }}</h3>
+                            <span class="rounded bg-[#075985] px-2 py-1 text-xs text-white">{{ task.badge }}</span>
+                        </div>
+                        <p class="mt-2 line-clamp-2 text-sm text-gray-300">{{ task.description }}</p>
+                        <div class="mt-3 flex items-center justify-between text-sm text-gray-300">
+                            <span>{{ task.state }}</span>
+                            <span>{{ task.endDate ? new Date(task.endDate).toLocaleDateString() : 'N/A' }}</span>
+                        </div>
+                    </button>
+                </div>
+
+                <div v-else class="text-gray-300">
+                    No tasks are associated with you in this project.
+                </div>
+            </section>
+
         </main>
 
     </div>
@@ -179,11 +203,23 @@
 
 import { ref, onMounted, computed } from "vue";
 import api from "../Interceptor/AxiosInterceptor.js";
-import { useRoute } from "vue-router";
+import { useRoute, useRouter } from "vue-router";
 import AddMemberModal from "../components/AddMemberModal.vue";
 import { Crown, User } from "lucide-vue-next";
 import { PencilIcon, PencilSquareIcon, ArrowDownTrayIcon, PlusCircleIcon, TrashIcon } from '@heroicons/vue/24/outline'
 const route = useRoute();
+const router = useRouter();
+
+const currentUserId = ref(null)
+try {
+    const token = sessionStorage.getItem('access')
+    if (token) {
+        const payload = JSON.parse(atob(token.split('.')[1]))
+        currentUserId.value = payload.id
+    }
+} catch (error) {
+    console.error('Unable to read current user:', error)
+}
 
 const onEdit = ref(false)
 
@@ -191,7 +227,19 @@ const onEdit = ref(false)
 const project = ref({});
 const showMembersModal = ref(false);
 
-// Computed que garante que o owner aparece na lista de membros
+const associatedTasks = computed(() => {
+    if (!project.value.tasks || !currentUserId.value) return []
+
+    return project.value.tasks.filter(task =>
+        task.managerId === currentUserId.value ||
+        task.helpers?.some(helper => helper.id === currentUserId.value)
+    )
+})
+
+const openTaskDetails = (taskId) => {
+    router.push(`/tasks/${taskId}`)
+}
+
 const allMembers = computed(() => {
     if (!project.value) return [];
     const members = project.value.users || [];

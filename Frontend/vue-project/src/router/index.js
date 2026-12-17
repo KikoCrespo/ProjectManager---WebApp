@@ -10,6 +10,7 @@ import ProjectDetailsView from '@/views/ProjectDetailsView.vue'
 import UserDetailsView from '@/views/UserDetailsView.vue'
 import aiInterfaceView from '@/views/aiInterfaceView.vue'
 import HomeDashboard from '@/components/HomeDashboard.vue'
+import TaskDetailsView from '@/views/TaskDetailsView.vue'
 
 
 const routes = [
@@ -59,6 +60,12 @@ const routes = [
         path: '/ai',
         name: 'AIInterface',
         component: aiInterfaceView,
+      },
+      {
+        path: '/tasks/:id',
+        name: 'TaskDetails',
+        component: TaskDetailsView,
+        props: true,
       }
     ],
   },

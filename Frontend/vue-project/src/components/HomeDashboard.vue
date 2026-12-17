@@ -101,7 +101,7 @@ const estadoClasses = {
 }
 const riscoClasses = {
   'On track': 'text-emerald-800',
-  'At risk': 'text-amber-800',
+  'At risk': 'text-amber-200',
   'Over budget': 'text-rose-800',
 }
 const barraOrcamento = (p) =>
@@ -141,30 +141,30 @@ function textoPrazo(p) {
       <section class="rounded-lg bg-[#1e1e1e] p-5">
         <div class="flex flex-wrap items-baseline justify-between gap-2">
           <div>
-            <h2 class="text-base font-semibold text-slate-900">Time vs budget</h2>
-            <p class="text-sm text-slate-600">
+            <h2 class="text-base font-semibold text-white">Time vs budget</h2>
+            <p class="text-sm text-white">
               Active projects. When the budget bar is ahead of the time bar, spending is outpacing the schedule.
             </p>
           </div>
-          <div class="flex items-center gap-4 text-sm text-slate-700">
+          <div class="flex items-center gap-4 text-sm text-white">
             <span class="flex items-center gap-1.5"><span class="h-2 w-4 rounded-full bg-slate-500"></span>Time elapsed</span>
             <span class="flex items-center gap-1.5"><span class="h-2 w-4 rounded-full bg-[#075985]"></span>Budget used</span>
           </div>
         </div>
 
-        <p v-if="!ativos.length" class="mt-6 text-sm text-slate-600">
+        <p v-if="!ativos.length" class="mt-6 text-sm text-white">
           No active projects. Projects with status InProgress will appear here.
         </p>
 
-        <ul class="mt-4 divide-y divide-slate-900/10">
+        <ul class="mt-4 divide-y divide-white">
           <li
             v-for="p in ativos"
             :key="p.id"
             class="grid items-center gap-x-6 gap-y-2 py-3 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_auto]"
           >
             <div class="min-w-0">
-              <p class="truncate font-medium text-slate-900">{{ p.name }}</p>
-              <p class="truncate text-sm text-slate-600">{{ p.client }}</p>
+              <p class="truncate font-medium text-white">{{ p.name }}</p>
+              <p class="truncate text-sm text-[#075985]">{{ p.client }}</p>
             </div>
 
             <div class="space-y-1.5">
@@ -172,19 +172,19 @@ function textoPrazo(p) {
                 <div class="h-2 flex-1 rounded-full bg-slate-900/10">
                   <div class="h-2 rounded-full bg-slate-500" :style="{ width: p.tempoPct + '%' }"></div>
                 </div>
-                <span class="w-12 text-right text-sm tabular-nums text-slate-700">{{ Math.round(p.tempoPct) }}%</span>
+                <span class="w-12 text-right text-sm tabular-nums text-white]">{{ Math.round(p.tempoPct) }}%</span>
               </div>
               <div class="flex items-center gap-3">
                 <div class="h-2 flex-1 rounded-full bg-slate-900/10">
                   <div class="h-2 rounded-full" :class="barraOrcamento(p)" :style="{ width: clamp(p.orcPct) + '%' }"></div>
                 </div>
-                <span class="w-12 text-right text-sm font-medium tabular-nums text-slate-900">{{ Math.round(p.orcPct) }}%</span>
+                <span class="w-12 text-right text-sm font-medium tabular-nums text-[#075985]">{{ Math.round(p.orcPct) }}%</span>
               </div>
             </div>
 
             <div class="text-sm md:text-right">
               <p class="font-medium" :class="riscoClasses[p.risco]">{{ p.risco }}</p>
-              <p class="tabular-nums text-slate-600">{{ eur.format(p.spent) }} / {{ eur.format(p.budget) }}</p>
+              <p class="tabular-nums text-slate-400">{{ eur.format(p.spent) }} / {{ eur.format(p.budget) }}</p>
             </div>
           </li>
         </ul>

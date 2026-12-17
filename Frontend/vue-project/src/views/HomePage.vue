@@ -31,8 +31,10 @@ const { user } = useUser();
 
                 <Header v-if="user" :userName="user.name" :userId="user.id" />
 
-                <main class="min-h-0 flex-1 overflow-hidden bg-[#000000] pl-10 pb-3 pt-3 ">
-                    <router-view  />
+                <main class="min-h-0 flex-1 overflow-y-auto overflow-x-hidden bg-[#000000] p-2">
+                    <div class="mx-auto h-full min-h-full w-full max-w-[1600px] min-w-0">
+                        <router-view />
+                    </div>
                 </main>
             </div>
         </div>

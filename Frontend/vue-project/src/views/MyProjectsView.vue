@@ -1,5 +1,5 @@
 <template>
-    <div class=" flex flex-col gap-6 p-2 ">
+    <div class="h-full min-h-0 flex flex-col gap-6 overflow-y-auto p-2 pb-8">
         <header class="flex flex-col gap-4">
             <div class="flex justify-between items-center">
                 <h1 class="text-3xl font-semibold text-white">My Projects</h1>

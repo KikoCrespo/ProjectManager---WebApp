@@ -1,6 +1,6 @@
 <template>
-    <main class="flex items-center justify-center h-screen bg-[#808a84]">
-        <div class="relative bg-white shadow-xl rounded-md w-full max-w-sm px-8 pb-10 pt-16">
+    <main class="flex items-center justify-center h-screen bg-[#040404]">
+        <div class="relative bg-[#1e1e1e] shadow-xl rounded-md w-full max-w-sm px-8 pb-10 pt-16">
             <div
                 class="absolute -top-6 left-1/2 transform -translate-x-1/2 bg-[#075985] w-[80%] py-3 text-center opacity-92 shadow-md">
                 <h2 class="text-white text-lg font-bold uppercase tracking-wide m-0">

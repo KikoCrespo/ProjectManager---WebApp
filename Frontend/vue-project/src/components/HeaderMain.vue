@@ -1,11 +1,12 @@
 <template>
-    <header class="h-[7vh] flex items-center justify-between bg-[#1e1e1e] text-white px-8">
+    <header class="h-[9vh] flex items-center justify-between bg-[#1e1e1e] text-white px-8">
         <div class="flex items-center gap-4">
             <input type="text" placeholder="Search..."
                 class="bg-[#2a3136] text-white rounded px-3 py-1 focus:outline-none focus:ring-1 focus:ring-[#2d78a0]" />
-            <button @click="showModal = true" class="bg-[#2d78a0] px-3 py-1 rounded hover:bg-[#3695c8] transition">
+            <button @click="showModal = true" class="bg-[#2d78a0] px-3 py-1 rounded hover:bg-[#3695c8] transition" >
                 New task +
             </button>
+
         </div>
 
         <ul class="flex items-center gap-6">
@@ -34,17 +35,19 @@
         </ul>
     </header>
 
-    <AddProjectsModal v-show="showModal" @close="showModal = false" />
+    <AddTaskModal v-show="showModal" @close="showModal = false"  @create="createTask"/>
 </template>
 
 
 <script setup>
 import { BellIcon, ChatBubbleBottomCenterTextIcon } from '@heroicons/vue/24/solid'
-import AddProjectsModal from '@/components/AddTaskModal.vue'
+import AddTaskModal from '@/components/AddTaskModal.vue'
 import CalendarPreview from './CalendarPreview.vue'
 import { ref } from 'vue'
+import api from '@/Interceptor/AxiosInterceptor.js'
 
 const showModal = ref(false)
+const tasks = ref([])
 
 const props = defineProps({
     userName: {
@@ -57,6 +60,27 @@ const props = defineProps({
     }
 })
 
+async function createTask(payload) {
+    try {
+        const requestPayload = {
+            projectId: Number(payload.projectId),
+            title: payload.taskName,
+            description: payload.description,
+            helpers: payload.members.map(Number),
+            endDate: payload.expectedDate,
+            badge: payload.badge,
+            state: 'Pending',
+        }
+
+        console.log('Creating task with payload:', requestPayload)
+
+        const { data } = await api.post('/task/create', requestPayload)
+        tasks.value.push(data)
+        showModal.value = false
+    } catch (error) {
+        console.error('Error creating task:', error.response?.data ?? error)
+    }
+}
 
 
 </script>
