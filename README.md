@@ -131,45 +131,45 @@ O serviço de IA comunica com o Ollama em `http://localhost:11434` e utiliza o m
 
 Projeto em desenvolvimento. As funcionalidades e a configuração poderão mudar.
 
-
-# Login Page
+## Demo
+### Login Page
 
 
 ![Login](docs/Images/Login.png)
 
-# Dashboard
+### Dashboard
 
 ![Dashboard](docs/Images/Dashboard.png)
 
-# Adicionar Projeto
+### Adicionar Projeto
 
 ![AddProject ](docs/Images/add_Project.png)
 
-# Ver projetos proprios
+### Ver projetos proprios
 
 ![My Projects](docs/Images/My_Projects.png)
 
-# Ver Todos os projetos
+### Ver Todos os projetos
 
 ![All Projects](docs/Images/All_Projects.png)
 
-# Informações do Projeto
+### Informações do Projeto
 
 ![Info Project](docs/Images/Project_Info1.png)
 ![Info Project](docs/Images/Project_Info1.png)
 
-# Adicionar Ficheiros ao Projeto
+### Adicionar Ficheiros ao Projeto
 
 ![File Projects](docs/Images/add_File_Project.png)
 
-# Adicionar Tarefa
+### Adicionar Tarefa
 
 ![Add Task](docs/Images/add_Task.png)
 
-# Informaçoes de uma Tarefa
+### Informaçoes de uma Tarefa
 
 ![Info Task](docs/Images/Task_info.png)
 
-# Quadro Kaban
+### Quadro Kaban
 
 ![Kaban](docs/Images/Kaban.png)
