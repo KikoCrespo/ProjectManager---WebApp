@@ -156,7 +156,7 @@ Projeto em desenvolvimento. As funcionalidades e a configuração poderão mudar
 ### Informações do Projeto
 
 ![Info Project](docs/Images/06-Project_Info1.png)
-![Info Project](docs/Images/07-Project_Info1.png)
+![Info Project](docs/Images/07-Project_Info2.png)
 
 ### Adicionar Ficheiros ao Projeto
 
@@ -172,4 +172,4 @@ Projeto em desenvolvimento. As funcionalidades e a configuração poderão mudar
 
 ### Quadro Kaban
 
-![Kaban](docs/Images/10-Kaban.png)
+![Kaban](docs/Images/10-KabanBoard.png)
