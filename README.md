@@ -135,41 +135,41 @@ Projeto em desenvolvimento. As funcionalidades e a configuração poderão mudar
 ### Login Page
 
 
-![Login](docs/Images/Login.png)
+![Login](docs/Images/01-Login.png)
 
 ### Dashboard
 
-![Dashboard](docs/Images/Dashboard.png)
+![Dashboard](docs/Images/02-Dashboard.png)
 
 ### Adicionar Projeto
 
-![AddProject ](docs/Images/add_Project.png)
+![AddProject ](docs/Images/05-add_Project.png)
 
 ### Ver projetos proprios
 
-![My Projects](docs/Images/My_Projects.png)
+![My Projects](docs/Images/04-My_Projects.png)
 
 ### Ver Todos os projetos
 
-![All Projects](docs/Images/All_Projects.png)
+![All Projects](docs/Images/03-All_Projects.png)
 
 ### Informações do Projeto
 
-![Info Project](docs/Images/Project_Info1.png)
-![Info Project](docs/Images/Project_Info1.png)
+![Info Project](docs/Images/06-Project_Info1.png)
+![Info Project](docs/Images/07-Project_Info1.png)
 
 ### Adicionar Ficheiros ao Projeto
 
-![File Projects](docs/Images/add_File_Project.png)
+![File Projects](docs/Images/08-add_File_Project.png)
 
 ### Adicionar Tarefa
 
-![Add Task](docs/Images/add_Task.png)
+![Add Task](docs/Images/09-add_Task.png)
 
 ### Informaçoes de uma Tarefa
 
-![Info Task](docs/Images/Task_info.png)
+![Info Task](docs/Images/11-Task_info.png)
 
 ### Quadro Kaban
 
-![Kaban](docs/Images/Kaban.png)
+![Kaban](docs/Images/10-Kaban.png)
